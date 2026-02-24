@@ -1,8 +1,13 @@
 const path = require("path");
+const fs = require("fs");
 const bcrypt = require("bcryptjs");
 const Database = require("better-sqlite3");
 
-const dbPath = path.join(__dirname, "data", "shop.db");
+const baseDataDir =
+  process.env.DB_DIR ||
+  (process.env.VERCEL === "1" ? "/tmp/shop-data" : path.join(__dirname, "data"));
+fs.mkdirSync(baseDataDir, { recursive: true });
+const dbPath = path.join(baseDataDir, "shop.db");
 const db = new Database(dbPath);
 db.pragma("journal_mode = WAL");
 

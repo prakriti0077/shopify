@@ -1,4 +1,5 @@
 const path = require("path");
+const fs = require("fs");
 const express = require("express");
 const session = require("express-session");
 const FileStore = require("session-file-store")(session);
@@ -11,10 +12,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+const sessionPath =
+  process.env.SESSION_DIR ||
+  (process.env.VERCEL === "1" ? "/tmp/shop-sessions" : path.join(__dirname, "data", "sessions"));
+fs.mkdirSync(sessionPath, { recursive: true });
 app.use(
   session({
     store: new FileStore({
-      path: path.join(__dirname, "data", "sessions"),
+      path: sessionPath,
       retries: 0,
       ttl: 86400,
     }),
@@ -363,6 +368,10 @@ app.get("*", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+if (process.env.VERCEL !== "1") {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
