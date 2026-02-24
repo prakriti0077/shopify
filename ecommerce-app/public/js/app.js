@@ -21,53 +21,89 @@ const userStatusEl = document.getElementById("userStatus");
 const adminLinkEl = document.getElementById("adminLink");
 const logoutBtnEl = document.getElementById("logoutBtn");
 const authFormsEl = document.getElementById("authForms");
+const productCountEl = document.getElementById("productCount");
+const cartCountEl = document.getElementById("cartCount");
+
+let messageTimer = null;
 
 function showMessage(text, isError = true) {
-  messageEl.style.color = isError ? "#b91c1c" : "#166534";
+  messageEl.style.background = isError ? "#991b1b" : "#065f46";
   messageEl.textContent = text;
+  messageEl.classList.add("show");
+
+  if (messageTimer) clearTimeout(messageTimer);
+  messageTimer = setTimeout(() => {
+    messageEl.classList.remove("show");
+  }, 2400);
+}
+
+function updateStats() {
+  productCountEl.textContent = String(state.products.length);
+  const count = state.cart.items.reduce((sum, item) => sum + item.quantity, 0);
+  cartCountEl.textContent = String(count);
+}
+
+function productImage(url) {
+  return url || "https://via.placeholder.com/800x600?text=Product";
 }
 
 function renderProducts() {
   productsEl.innerHTML = "";
 
+  if (!state.products.length) {
+    productsEl.innerHTML = "<p class='muted'>No products found for this filter.</p>";
+    updateStats();
+    return;
+  }
+
   for (const p of state.products) {
-    const card = document.createElement("div");
+    const card = document.createElement("article");
     card.className = "card";
     card.innerHTML = `
-      <img src="${p.image_url || "https://via.placeholder.com/600x400"}" alt="${p.name}" />
+      <img src="${productImage(p.image_url)}" alt="${p.name}" />
       <h3>${p.name}</h3>
-      <p>${p.description || "No description"}</p>
-      <p><strong>$${Number(p.price).toFixed(2)}</strong> | Stock: ${p.stock}</p>
-      <button data-id="${p.id}">Add to cart</button>
+      <p class="muted">${p.description || "No description available."}</p>
+      <div class="price-row">
+        <span class="price">$${Number(p.price).toFixed(2)}</span>
+        <span class="muted">Stock: ${p.stock}</span>
+      </div>
+      <button data-id="${p.id}" ${p.stock < 1 ? "disabled" : ""}>${p.stock < 1 ? "Out of stock" : "Add to cart"}</button>
     `;
 
-    card.querySelector("button").addEventListener("click", async () => {
-      try {
-        await api("/api/cart", {
-          method: "POST",
-          body: JSON.stringify({ productId: p.id, quantity: 1 }),
-        });
-        await loadCart();
-        showMessage("Added to cart", false);
-      } catch (err) {
-        showMessage(err.message);
-      }
-    });
+    const addBtn = card.querySelector("button");
+    if (p.stock > 0) {
+      addBtn.addEventListener("click", async () => {
+        try {
+          await api("/api/cart", {
+            method: "POST",
+            body: JSON.stringify({ productId: p.id, quantity: 1 }),
+          });
+          await loadCart();
+          showMessage("Added to cart", false);
+        } catch (err) {
+          showMessage(err.message);
+        }
+      });
+    }
 
     productsEl.appendChild(card);
   }
+
+  updateStats();
 }
 
 function renderCart() {
   const { items, subtotal } = state.cart;
 
   if (!state.user) {
-    cartEl.innerHTML = "<p>Login to use cart.</p>";
+    cartEl.innerHTML = "<p class='muted'>Login to use cart.</p>";
+    updateStats();
     return;
   }
 
   if (!items.length) {
-    cartEl.innerHTML = "<p>Your cart is empty.</p>";
+    cartEl.innerHTML = "<p class='muted'>Your cart is empty.</p>";
+    updateStats();
     return;
   }
 
@@ -77,12 +113,14 @@ function renderCart() {
     const row = document.createElement("div");
     row.className = "card";
     row.innerHTML = `
-      <p><strong>${item.name}</strong></p>
-      <p>$${Number(item.price).toFixed(2)} x ${item.quantity}</p>
-      <div class="row">
-        <input type="number" min="1" value="${item.quantity}" style="width:90px" />
-        <button>Update</button>
-        <button class="danger">Remove</button>
+      <div class="row space">
+        <p><strong>${item.name}</strong></p>
+        <span class="muted">$${Number(item.price).toFixed(2)} each</span>
+      </div>
+      <div class="row space">
+        <input class="qty-input" type="number" min="1" value="${item.quantity}" />
+        <button class="secondary-btn">Update</button>
+        <button class="danger-btn">Remove</button>
       </div>
     `;
 
@@ -114,14 +152,19 @@ function renderCart() {
   }
 
   const total = document.createElement("p");
+  total.className = "cart-total";
   total.innerHTML = `<strong>Subtotal: $${Number(subtotal).toFixed(2)}</strong>`;
   cartEl.appendChild(total);
+
+  updateStats();
 }
 
 async function loadProducts() {
   const search = document.getElementById("searchInput").value;
   const category = document.getElementById("categoryInput").value;
-  const data = await api(`/api/products?search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}`);
+  const data = await api(
+    `/api/products?search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}`
+  );
   state.products = data.products;
   renderProducts();
 }
@@ -131,7 +174,7 @@ async function loadMe() {
   state.user = data.user;
 
   if (state.user) {
-    userStatusEl.textContent = `Logged in: ${state.user.name} (${state.user.role})`;
+    userStatusEl.textContent = `${state.user.name} (${state.user.role})`;
     logoutBtnEl.classList.remove("hidden");
     authFormsEl.classList.add("hidden");
     if (state.user.role === "admin") {
@@ -162,13 +205,13 @@ async function loadCart() {
 
 async function loadOrders() {
   if (!state.user) {
-    ordersEl.innerHTML = "<p>Login to see orders.</p>";
+    ordersEl.innerHTML = "<p class='muted'>Login to see orders.</p>";
     return;
   }
 
   const data = await api("/api/orders/my");
   if (!data.orders.length) {
-    ordersEl.innerHTML = "<p>No orders yet.</p>";
+    ordersEl.innerHTML = "<p class='muted'>No orders yet.</p>";
     return;
   }
 
@@ -178,16 +221,26 @@ async function loadOrders() {
     block.className = "card";
     const items = order.items.map((i) => `${i.name} x ${i.quantity}`).join(", ");
     block.innerHTML = `
-      <p><strong>Order #${order.id}</strong> - $${Number(order.total).toFixed(2)}</p>
-      <p>Status: ${order.status}</p>
-      <p>${items}</p>
-      <p>${order.shipping_address}</p>
+      <div class="row space">
+        <p><strong>Order #${order.id}</strong></p>
+        <span class="status-chip">${order.status}</span>
+      </div>
+      <p class="muted">$${Number(order.total).toFixed(2)} | ${items}</p>
+      <p class="muted">${order.shipping_address}</p>
     `;
     ordersEl.appendChild(block);
   });
 }
 
 document.getElementById("filterBtn").addEventListener("click", () => loadProducts());
+
+document.getElementById("searchInput").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") loadProducts();
+});
+
+document.getElementById("categoryInput").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") loadProducts();
+});
 
 document.getElementById("loginBtn").addEventListener("click", async () => {
   try {
@@ -225,6 +278,7 @@ document.getElementById("registerBtn").addEventListener("click", async () => {
 logoutBtnEl.addEventListener("click", async () => {
   await api("/api/auth/logout", { method: "POST" });
   await bootstrap();
+  showMessage("Logged out", false);
 });
 
 document.getElementById("checkoutBtn").addEventListener("click", async () => {
@@ -250,6 +304,7 @@ async function bootstrap() {
   await loadProducts();
   await loadCart();
   await loadOrders();
+  updateStats();
 }
 
 bootstrap();

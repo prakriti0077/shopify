@@ -7,48 +7,78 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <h1>ShopSphere</h1>
+  <header class="topbar shell">
+    <div class="brand">
+      <h1>ShopSphere</h1>
+      <p class="tagline">Fresh picks, smooth checkout.</p>
+    </div>
     <div class="user-area">
-      <span id="userStatus">Not logged in</span>
-      <a id="adminLink" href="/admin.html" class="hidden">Admin</a>
-      <button id="logoutBtn" class="hidden">Logout</button>
+      <span id="userStatus" class="pill">Not logged in</span>
+      <a id="adminLink" href="/admin.html" class="hidden nav-link">Admin</a>
+      <button id="logoutBtn" class="hidden secondary-btn">Logout</button>
     </div>
   </header>
 
-  <main class="grid">
-    <section class="panel">
-      <h2>Products</h2>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <h2>Style your day with products that actually feel premium.</h2>
+        <p>Search by category, add to cart in one click, and checkout instantly.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span id="productCount">0</span>
+          <small>Products</small>
+        </div>
+        <div class="stat">
+          <span id="cartCount">0</span>
+          <small>In Cart</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <section class="panel">
+      <div class="section-head">
+        <h2>Discover</h2>
+      </div>
       <div class="filters">
         <input id="searchInput" placeholder="Search products" />
         <input id="categoryInput" placeholder="Filter category" />
-        <button id="filterBtn">Apply</button>
+        <button id="filterBtn">Search</button>
       </div>
       <div id="products" class="products"></div>
     </section>
 
-    <section class="panel">
-      <h2>Account</h2>
-      <div id="authForms">
-        <h3>Login</h3>
-        <input id="loginEmail" type="email" placeholder="Email" />
-        <input id="loginPassword" type="password" placeholder="Password" />
-        <button id="loginBtn">Login</button>
+      <aside class="stack">
+        <section class="panel">
+          <h2>Account</h2>
+          <div id="authForms" class="auth-grid">
+            <h3>Login</h3>
+            <input id="loginEmail" type="email" placeholder="Email" />
+            <input id="loginPassword" type="password" placeholder="Password" />
+            <button id="loginBtn">Login</button>
 
-        <h3>Create account</h3>
-        <input id="regName" placeholder="Name" />
-        <input id="regEmail" type="email" placeholder="Email" />
-        <input id="regPassword" type="password" placeholder="Password" />
-        <button id="registerBtn">Register</button>
-      </div>
+            <h3>Create account</h3>
+            <input id="regName" placeholder="Name" />
+            <input id="regEmail" type="email" placeholder="Email" />
+            <input id="regPassword" type="password" placeholder="Password" />
+            <button id="registerBtn">Register</button>
+          </div>
+        </section>
 
-      <h2>Cart</h2>
-      <div id="cart"></div>
-      <input id="shippingAddress" placeholder="Shipping address" />
-      <button id="checkoutBtn">Checkout</button>
+        <section class="panel">
+          <h2>Cart</h2>
+          <div id="cart"></div>
+          <input id="shippingAddress" placeholder="Shipping address" />
+          <button id="checkoutBtn">Checkout</button>
+        </section>
 
-      <h2>My Orders</h2>
-      <div id="orders"></div>
+        <section class="panel">
+          <h2>My Orders</h2>
+          <div id="orders"></div>
+        </section>
+      </aside>
     </section>
   </main>
 
