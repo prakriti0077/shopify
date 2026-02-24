@@ -22,36 +22,66 @@
   </header>
 
   <main class="container page">
-    <section class="hero-banner">
-      <div class="hero-copy">
-        <p class="eyebrow">Full Stack E-Commerce</p>
-        <h1>Multi-page website with working backend, cart, auth, checkout, orders, and admin.</h1>
-        <p>Browse products, login/register, manage cart, place orders, and control inventory from admin panel.</p>
+    <section class="promo-strip">
+      <p>Free shipping above $99</p>
+      <p>Easy 7-day returns</p>
+      <p>New season sale live</p>
+    </section>
+
+    <section class="home-hero">
+      <div class="hero-left">
+        <span class="hero-label">NEW ARRIVALS</span>
+        <h1>Everyday fashion, gadgets and essentials</h1>
+        <p>Shop trending picks curated for your daily lifestyle.</p>
         <div class="row">
-          <a class="btn" href="/shop.html">Start Shopping</a>
-          <a class="btn secondary-btn" href="/auth.html">Login / Register</a>
+          <a class="btn" href="/shop.html">Shop Now</a>
+          <a class="btn secondary-btn" href="/cart.html">Go to Cart</a>
         </div>
       </div>
-      <div class="hero-grid">
-        <div class="feature-card">
-          <h3>Shop</h3>
-          <p>Filter, search, and add products to cart.</p>
+      <div class="hero-right">
+        <div class="mini-banner">
+          <h3>Flash Deal</h3>
+          <p>Up to 40% off on selected categories</p>
         </div>
-        <div class="feature-card">
-          <h3>Checkout</h3>
-          <p>Place orders with stock validation.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Orders</h3>
-          <p>Track your purchase history anytime.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Admin</h3>
-          <p>Create, update, and delete products.</p>
+        <div class="mini-banner">
+          <h3>Members Offer</h3>
+          <p>Extra 10% off on first order</p>
         </div>
       </div>
     </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Shop by Category</h2>
+      </div>
+      <div id="homeCategories" class="category-chips"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Featured Products</h2>
+        <a href="/shop.html">View all</a>
+      </div>
+      <div id="featuredProducts" class="products-grid"></div>
+    </section>
+
+    <section class="deals-grid">
+      <article class="deal-card">
+        <h3>Weekend Electronics Sale</h3>
+        <p>Great prices on top devices.</p>
+      </article>
+      <article class="deal-card">
+        <h3>Style Essentials</h3>
+        <p>Upgrade your wardrobe with new picks.</p>
+      </article>
+      <article class="deal-card">
+        <h3>Accessories Zone</h3>
+        <p>Backpacks, watches, and more.</p>
+      </article>
+    </section>
   </main>
+  <p id="toast" class="toast hidden"></p>
   <script src="/js/shared.js"></script>
+  <script src="/js/home.js"></script>
 </body>
 </html>

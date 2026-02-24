@@ -144,6 +144,118 @@ body {
   margin-bottom: 12px;
 }
 
+.panel-header a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.promo-strip {
+  border: 1px solid var(--line);
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.home-hero {
+  border-radius: 16px;
+  background: linear-gradient(120deg, #111827 0%, #0f766e 90%);
+  color: #ffffff;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.hero-left h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(28px, 4.2vw, 44px);
+  line-height: 1.05;
+}
+
+.hero-left p {
+  color: #e2e8f0;
+}
+
+.hero-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.hero-right {
+  display: grid;
+  gap: 10px;
+}
+
+.mini-banner {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mini-banner h3 {
+  margin: 0 0 6px;
+}
+
+.mini-banner p {
+  margin: 0;
+  color: #dbeafe;
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border: 1px solid #bae6fd;
+  background: #f0f9ff;
+  color: #0c4a6e;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #e0f2fe;
+}
+
+.deals-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.deal-card {
+  border: 1px solid #d1fae5;
+  border-radius: 12px;
+  background: linear-gradient(140deg, #ecfdf5 0%, #ffffff 100%);
+  padding: 14px;
+}
+
+.deal-card h3 {
+  margin: 0 0 6px;
+}
+
+.deal-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
 .filters {
   display: grid;
   grid-template-columns: 1fr 1fr 130px;
@@ -335,7 +447,17 @@ button:disabled {
 }
 
 @media (max-width: 900px) {
+  .promo-strip {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .home-hero,
   .hero-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .deals-grid {
     grid-template-columns: 1fr;
   }
 

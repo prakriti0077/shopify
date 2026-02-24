@@ -57,5 +57,9 @@ document.getElementById("categoryInput").addEventListener("keydown", (e) => {
 
 (async () => {
   await Shop.applyNavbarState();
+  const urlCategory = new URLSearchParams(window.location.search).get("category");
+  if (urlCategory) {
+    document.getElementById("categoryInput").value = urlCategory;
+  }
   await loadProducts();
 })();
