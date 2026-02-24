@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSphere - Shop</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="site-bg">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="/index.html">ShopSphere</a>
+      <nav class="nav">
+        <a href="/shop.html">Shop</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/orders.html">Orders</a>
+        <a href="/auth.html" id="authLink">Login</a>
+        <a href="/admin.html" id="adminLink" class="hidden">Admin</a>
+        <button id="logoutBtn" class="hidden secondary-btn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Products</h2>
+        <span id="productCount" class="muted-text">0 items</span>
+      </div>
+      <div class="filters">
+        <input id="searchInput" placeholder="Search product name..." />
+        <input id="categoryInput" placeholder="Filter category..." />
+        <button id="filterBtn">Search</button>
+      </div>
+      <div id="products" class="products-grid"></div>
+    </section>
+  </main>
+
+  <p id="toast" class="toast hidden"></p>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/shop.js"></script>
+</body>
+</html>

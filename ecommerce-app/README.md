@@ -8,6 +8,13 @@
 
 ## Features
 - User registration, login, logout
+- Multi-page frontend:
+  - `/index.html` (landing)
+  - `/shop.html` (catalog)
+  - `/auth.html` (login/register)
+  - `/cart.html` (cart + checkout)
+  - `/orders.html` (my orders)
+  - `/admin.html` (admin product CRUD)
 - Product listing + search/category filter
 - Cart add/update/remove
 - Checkout with stock validation

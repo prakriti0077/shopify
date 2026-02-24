@@ -3,87 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShopSphere</title>
+  <title>ShopSphere - Home</title>
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
-<body>
-  <header class="topbar shell">
-    <div class="brand">
-      <h1>ShopSphere</h1>
-      <p class="tagline">Fresh picks, smooth checkout.</p>
-    </div>
-    <div class="user-area">
-      <span id="userStatus" class="pill">Not logged in</span>
-      <a id="adminLink" href="/admin.html" class="hidden nav-link">Admin</a>
-      <button id="logoutBtn" class="hidden secondary-btn">Logout</button>
+<body class="site-bg">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="/index.html">ShopSphere</a>
+      <nav class="nav">
+        <a href="/shop.html">Shop</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/orders.html">Orders</a>
+        <a href="/auth.html" id="authLink">Login</a>
+        <a href="/admin.html" id="adminLink" class="hidden">Admin</a>
+        <button id="logoutBtn" class="hidden secondary-btn">Logout</button>
+      </nav>
     </div>
   </header>
 
-  <main class="shell">
-    <section class="hero">
-      <div>
-        <h2>Style your day with products that actually feel premium.</h2>
-        <p>Search by category, add to cart in one click, and checkout instantly.</p>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span id="productCount">0</span>
-          <small>Products</small>
-        </div>
-        <div class="stat">
-          <span id="cartCount">0</span>
-          <small>In Cart</small>
+  <main class="container page">
+    <section class="hero-banner">
+      <div class="hero-copy">
+        <p class="eyebrow">Full Stack E-Commerce</p>
+        <h1>Multi-page website with working backend, cart, auth, checkout, orders, and admin.</h1>
+        <p>Browse products, login/register, manage cart, place orders, and control inventory from admin panel.</p>
+        <div class="row">
+          <a class="btn" href="/shop.html">Start Shopping</a>
+          <a class="btn secondary-btn" href="/auth.html">Login / Register</a>
         </div>
       </div>
-    </section>
-
-    <section class="grid">
-      <section class="panel">
-      <div class="section-head">
-        <h2>Discover</h2>
+      <div class="hero-grid">
+        <div class="feature-card">
+          <h3>Shop</h3>
+          <p>Filter, search, and add products to cart.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Checkout</h3>
+          <p>Place orders with stock validation.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Orders</h3>
+          <p>Track your purchase history anytime.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Admin</h3>
+          <p>Create, update, and delete products.</p>
+        </div>
       </div>
-      <div class="filters">
-        <input id="searchInput" placeholder="Search products" />
-        <input id="categoryInput" placeholder="Filter category" />
-        <button id="filterBtn">Search</button>
-      </div>
-      <div id="products" class="products"></div>
-    </section>
-
-      <aside class="stack">
-        <section class="panel">
-          <h2>Account</h2>
-          <div id="authForms" class="auth-grid">
-            <h3>Login</h3>
-            <input id="loginEmail" type="email" placeholder="Email" />
-            <input id="loginPassword" type="password" placeholder="Password" />
-            <button id="loginBtn">Login</button>
-
-            <h3>Create account</h3>
-            <input id="regName" placeholder="Name" />
-            <input id="regEmail" type="email" placeholder="Email" />
-            <input id="regPassword" type="password" placeholder="Password" />
-            <button id="registerBtn">Register</button>
-          </div>
-        </section>
-
-        <section class="panel">
-          <h2>Cart</h2>
-          <div id="cart"></div>
-          <input id="shippingAddress" placeholder="Shipping address" />
-          <button id="checkoutBtn">Checkout</button>
-        </section>
-
-        <section class="panel">
-          <h2>My Orders</h2>
-          <div id="orders"></div>
-        </section>
-      </aside>
     </section>
   </main>
-
-  <p id="message" class="message"></p>
-
-  <script src="/js/app.js"></script>
+  <script src="/js/shared.js"></script>
 </body>
 </html>

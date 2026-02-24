@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSphere - Orders</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="site-bg">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="/index.html">ShopSphere</a>
+      <nav class="nav">
+        <a href="/shop.html">Shop</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/orders.html">Orders</a>
+        <a href="/auth.html" id="authLink">Login</a>
+        <a href="/admin.html" id="adminLink" class="hidden">Admin</a>
+        <button id="logoutBtn" class="hidden secondary-btn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="panel">
+      <h2>My Orders</h2>
+      <div id="ordersList" class="stack"></div>
+    </section>
+  </main>
+
+  <p id="toast" class="toast hidden"></p>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/orders.js"></script>
+</body>
+</html>

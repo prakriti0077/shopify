@@ -1,13 +1,5 @@
 async function api(path, options = {}) {
-  const res = await fetch(path, {
-    headers: { "Content-Type": "application/json" },
-    ...options,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.error || "Request failed");
-  }
-  return data;
+  return Shop.api(path, options);
 }
 
 const messageEl = document.getElementById("message");
@@ -17,6 +9,7 @@ let editingId = null;
 function msg(text, isError = true) {
   messageEl.style.color = isError ? "#b91c1c" : "#166534";
   messageEl.textContent = text;
+  Shop.showToast(text, isError);
 }
 
 function formData() {
@@ -112,6 +105,7 @@ saveBtn.addEventListener("click", async () => {
 (async () => {
   try {
     const me = await api("/api/auth/me");
+    await Shop.applyNavbarState();
     if (!me.user || me.user.role !== "admin") {
       window.location.href = "/";
       return;
